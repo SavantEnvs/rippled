@@ -1,0 +1,9 @@
+project: savantenvs/rippled
+target: amount
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/amount/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_amount
+    libfuzzer: true
+    timeout: 10

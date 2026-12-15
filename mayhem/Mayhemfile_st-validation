@@ -1,0 +1,9 @@
+project: savantenvs/rippled
+target: st-validation
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/st-validation/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_st_validation
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,9 @@
+project: savantenvs/rippled
+target: shamap-proof
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/shamap-proof/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_shamap_proof
+    libfuzzer: true
+    timeout: 10

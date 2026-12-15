@@ -1,0 +1,14 @@
+// Stand-in for C++23 <flat_set>, which Debian trixie's libstdc++ 14 lacks (it
+// arrived in libstdc++ 15; upstream CI builds with GCC 15 / LLVM 23). libxrpl uses
+// std::flat_set as an ordered unique set (TxMeta.h) and with a small_vector key
+// container (Batch.cpp's InlineSet); boost::container::flat_set takes the key
+// container as its third parameter and provides the same interface for both uses.
+#pragma once
+#include <boost/container/flat_set.hpp>
+#include <functional>
+#include <vector>
+
+namespace std {
+template <class Key, class Compare = std::less<Key>, class KeyContainer = std::vector<Key>>
+using flat_set = boost::container::flat_set<Key, Compare, KeyContainer>;
+}  // namespace std

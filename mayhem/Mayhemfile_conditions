@@ -1,0 +1,9 @@
+project: savantenvs/rippled
+target: conditions
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/conditions/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_conditions
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,9 @@
+project: savantenvs/rippled
+target: st-object
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/st-object/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_st_object
+    libfuzzer: true
+    timeout: 10

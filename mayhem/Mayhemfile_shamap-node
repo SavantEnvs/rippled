@@ -1,0 +1,9 @@
+project: savantenvs/rippled
+target: shamap-node
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/shamap-node/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_shamap_node
+    libfuzzer: true
+    timeout: 10
